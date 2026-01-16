@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pindrui Medha Anwesha</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              primary: {"50":"#eff6ff","100":"#dbeafe","200":"#bfdbfe","300":"#93c5fd","400":"#60a5fa","500":"#3b82f6","600":"#2563eb","700":"#1d4ed8","800":"#1e40af","900":"#1e3a8a","950":"#172554"}
+            }
+          }
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+      @keyframes pulse-glow {
+        0%, 100% {
+          box-shadow: 0 0 15px 5px rgba(59, 130, 246, 0.4);
+          transform: scale(1);
+        }
+        50% {
+          box-shadow: 0 0 25px 10px rgba(59, 130, 246, 0.2);
+          transform: scale(1.05);
+        }
+      }
+      .animate-pulse-glow {
+        animation: pulse-glow 3s infinite ease-in-out;
+      }
+
+      @keyframes content-fade-in {
+        from {
+          opacity: 0;
+          transform: translateY(15px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .animate-content-fade-in {
+        animation: content-fade-in 0.5s cubic-bezier(0.21, 0.6, 0.35, 1) forwards;
+      }
+      
+      @keyframes aurora-1 {
+        0% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+        50% { transform: translate(60vw, 40vh) scale(1.5); opacity: 0.5; }
+        100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+      }
+      @keyframes aurora-2 {
+        0% { transform: translate(10vw, 80vh) scale(1.2); opacity: 0.3; }
+        50% { transform: translate(-40vw, 10vh) scale(1); opacity: 0.4; }
+        100% { transform: translate(10vw, 80vh) scale(1.2); opacity: 0.3; }
+      }
+
+      @keyframes marquee-rtl {
+        0% { transform: translateX(100%); }
+        100% { transform: translateX(-100%); }
+      }
+      .animate-marquee-rtl {
+        animation: marquee-rtl 15s linear infinite;
+      }
+
+      body.dark {
+        background-color: #020617; /* Even darker for aurora */
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      body.dark::before, body.dark::after {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: -1;
+        pointer-events: none;
+        background-size: 300% 300%;
+        border-radius: 50%;
+        filter: blur(100px);
+      }
+
+      body.dark::before {
+        background-image: radial-gradient(circle, rgba(29, 78, 216, 0.5), transparent 60%);
+        animation: aurora-1 25s infinite ease-in-out;
+      }
+
+      body.dark::after {
+        background-image: radial-gradient(circle, rgba(14, 116, 144, 0.5), transparent 60%);
+        animation: aurora-2 30s infinite ease-in-out;
+        animation-delay: -5s;
+      }
+
+      ::-webkit-scrollbar { width: 8px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb {
+        background-color: #94a3b8;
+        border-radius: 10px;
+        border: 2px solid transparent;
+        background-clip: content-box;
+      }
+      .dark ::webkit-scrollbar-thumb { background-color: #475569; }
+
+      .glowing-btn {
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .glowing-btn:hover {
+        transform: translateY(-5px) scale(1.02);
+      }
+      .glowing-btn::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(
+          circle at var(--x) var(--y),
+          var(--glow-color, rgba(255, 255, 255, 0.25)) 0%,
+          rgba(255, 255, 255, 0) 25%
+        );
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        pointer-events: none;
+      }
+      .glowing-btn:hover::before {
+        opacity: 1;
+      }
+
+      #spotlight {
+        position: fixed;
+        width: 400px;
+        height: 400px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 70%);
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+        z-index: 0;
+        left: -999px; /* Hide initially */
+        opacity: 0;
+        transition: opacity 0.4s ease-out;
+      }
+      body:hover #spotlight {
+        opacity: 1;
+      }
+      .dark #spotlight {
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 70%);
+      }
+
+      /* Enhanced Form Input Styles */
+      .form-input, .form-select {
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+      .form-input:focus, .form-select:focus {
+        border-color: #3b82f6; /* primary-500 */
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        outline: none;
+      }
+      .dark .form-input:focus, .dark .form-select:focus {
+        border-color: #60a5fa; /* primary-400 */
+        box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
+      }
+      
+      /* Zoom Loupe Effect */
+      #zoom-loupe {
+        position: fixed;
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        border: 3px solid rgba(59, 130, 246, 0.7); /* primary color */
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.2), inset 0 0 10px rgba(255, 255, 255, 0.5);
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+        z-index: 9999;
+        opacity: 0;
+        transition: opacity 0.3s ease-in-out;
+        backdrop-filter: blur(2px);
+        -webkit-backdrop-filter: blur(2px);
+      }
+      .dark #zoom-loupe {
+          border-color: rgba(96, 165, 250, 0.7); /* primary-400 */
+          box-shadow: 0 0 20px rgba(0, 0, 0, 0.5), inset 0 0 10px rgba(0, 0, 0, 0.3);
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.29.1",
+    "path": "https://esm.sh/path@^0.12.7",
+    "vite": "https://esm.sh/vite@^7.3.0",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-gray-50 dark:bg-slate-900">
+    <div id="spotlight"></div>
+    <div id="zoom-loupe"></div>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
